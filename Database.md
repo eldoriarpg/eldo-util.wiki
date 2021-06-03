@@ -1,6 +1,4 @@
-# Database
-
-We provice several utilities for database connections.
+We provide several utilities for database connections.
 
 ## QueryObject
 
@@ -154,3 +152,35 @@ These methods will provide the amount of changed rows.
 Methods suffixed with `Sync` will block the thread until the update is done.\
 These methods will provide the amount of changed rows.\
 Do not use blocking methods unless you really know what you ar doing.
+
+# Examples
+Update a table async and get the inserted auto increment.
+```java
+        QueryBuilder.builder(plugin, dataSource, Long.class)
+                .defaultConfig()
+                .query("INSERT INTO table(first, second) VALUES(?, ?)")
+                .params(stmt -> {
+                    stmt.setString(1, "newVal");
+                    stmt.setString(2, "some");
+                })
+                .append()
+                .queryWithoutParams("SELECT LAST_INSERT_ID()")
+                .readRow(r -> r.getLong(1))
+                .first()
+                .whenComplete(id -> {
+                    System.out.println("Inserted new entry with id " + id);
+                });
+
+```
+Reading multiple rows async.
+```java
+        QueryBuilder.builder(plugin, dataSource, String.class)
+                .defaultConfig()
+                .query("SELECT something FROM table WHERE key = ?")
+                .params(stmt -> stmt.setString(1, "foo"))
+                .readRow(rs -> rs.getString("something"))
+                .all()
+                .whenComplete(results -> {
+                    List<String> resultList = results;
+                });
+```
