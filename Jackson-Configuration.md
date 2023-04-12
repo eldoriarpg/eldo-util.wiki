@@ -29,6 +29,8 @@ The `jackson-configuration` module bundles the [jackson-bukkit](https://github.c
 <details>
 <summary>Sample implementation</summary>
 
+**For an explanation what we are doing here see the points below! This is purely for quick reference!**
+
 ```java
 class JacksonPlugin extends JavaPlugin {
 
