@@ -75,12 +75,15 @@ Our configuration file shall contain our database settings and general settings 
 - General which represents the general section
 - Database which represents the database section
 
+You define the default values by setting a value on the fields. Make sure your class has an empty default constructor if you define a constructor with arguments.
+
+Fields can not be final, but private.
+
 <details>
 <summary>Classes</summary>
 
 ```java
 
-You define the default values by setting a value on the fields. Make sure your class has an empty default constructor if you define a constructor with args.
 
 public class ConfigFile {
     private Database database = new Database();
