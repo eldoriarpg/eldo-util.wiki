@@ -10,6 +10,18 @@ dependencies {
     implementation("de.eldoria.util", "jackson-configuration", "version")
 }
 ```
+```xml
+<repository>
+    <id>EldoNexus</id>
+    <url>https://eldonexus.de/repository/maven-public/</url>
+</repository>
+
+<dependency>
+    <groupId>de.eldoria.util</groupId>
+    <artifactId>jackson-configuration</artifactId>
+    <version>version</version>
+</dependency>
+```
 
 
 The `jackson-configuration` module bundles the [jackson-bukkit](https://github.com/eldoriarpg/jackson-bukkit) library and is build on top of the jackson[ serialization](https://github.com/FasterXML/jackson) library. This library allows to easily work with bukkit objects like `Location` in a configuration file.
